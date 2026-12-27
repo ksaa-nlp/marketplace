@@ -1,10 +1,10 @@
-# دمج المرجع المختبر: React V5
+# دمج المرجع المختبر: React 5.0.1-rc.1
 
 استخدم هذا المسار فقط عندما يناسب تقنية المشروع. لا تفرضه على مشروع بإطار أو CSS مختلفين. تفاصيل الموقع الحالي واختبار الدمج تبقى ضرورية.
 
 ## الاعتماديات
 
-المراجعة المسجلة: React وReactDOM 18.3.1، Tailwind 3.4.17، Lucide React 0.468.0. أدوات الوحدة: Vitest 2.1.8 وjsdom 24.1.3 وTypeScript 5.7.2. لا توجد node_modules داخل ZIP.
+المراجعة المسجلة: React وReactDOM 18.3.1، Tailwind 3.4.17، Lucide React 0.468.0. أدوات الوحدة: Vitest 5.1.2 وjsdom 31.3.0 وTypeScript 5.7.2. لا توجد node_modules داخل ZIP.
 
 ## الدمج
 
@@ -25,4 +25,8 @@ export function App() {
 
 توكنات HSL المجزأة مثل --primary: 221 83% 40% تحتاج mapping مثل hsl(var(--primary) / <alpha-value>)؛ اللون الكامل مثل #1d4ed8 يحتاج mapping لون كامل، لا تغليفه مرة أخرى في hsl. قواعد المكوّن المساعدة تدعم الصيغتين، وmapping Tailwind للموقع مسؤولية تهيئته، بما في ذلك فئات الشفافية.
 
-دليل الدمج العام وأمثلة Tailwind في [المستودع](https://github.com/haithamnaddaf/arabic-accessibility-toolbar/blob/main/docs/INSTALLATION.md). [نتائج المرجع وحدودها](validation-v5.html). هذه النتائج لا تثبت نجاح تكييف لإطار آخر.
+دليل الدمج العام وأمثلة Tailwind في [المستودع](https://github.com/haithamnaddaf/arabic-accessibility-toolbar/blob/main/docs/INSTALLATION.md). [نتائج المرشح وحدوده](validation-rc1.md) و[نتائج V5.0.0 التاريخية](validation-v5.html). هذه النتائج لا تثبت نجاح تكييف لإطار آخر.
+
+## تهيئة التحديث 5.0.1-rc.1
+
+استبدل TSX وCSS معًا. يتضمن الإصدار انتقال التركيز الصريح مع Tab وShift+Tab، وخلفية داكنة افتراضية #141414 للجذور الشفافة (يمكن ضبط `--a11y-dark-canvas`)، ومتغيرات `--a11y-launcher-top/right/bottom/left` لموضع المشغّل بما يتوافق مع الواجهة المضيفة. اختبر التباين الكامل في موقعك، ولا تعتمد على قيم المثال وحده. لا تتجاوز موضع الزائر المحفوظ من دون سبب.

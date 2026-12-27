@@ -1,20 +1,27 @@
 {
   "name": "accessibility-toolbar",
-  "version": "5.0.0",
-  "archive": "accessibility-toolbar-v5.zip",
-  "sha256": "c36cac4575f64af88ebe63969f697ce81420c0989b1759b72478375df5443635",
-  "fileCount": 12,
+  "version": "5.0.1-rc.1",
+  "archive": "accessibility-toolbar-5.0.1-rc.1.zip",
+  "sha256": "8ce59b66152f72351e78c822c3b1309f8b55074c503a406f5580d93dc40c42c8",
+  "fileCount": 13,
   "source": {
     "repository": "https://github.com/haithamnaddaf/arabic-accessibility-toolbar",
-    "ref": "main",
-    "archiveUrl": "https://github.com/haithamnaddaf/arabic-accessibility-toolbar/blob/main/downloads/accessibility-toolbar-v5.zip?raw=1",
+    "ref": "5373fedf725b70c2754afce5e1a4ff8a60f8b2fc",
+    "archiveUrl": "https://github.com/ksaa-nlp/marketplace/blob/main/plugins/accessibility-toolbar/downloads/accessibility-toolbar-5.0.1-rc.1.zip?raw=1",
     "license": "MIT",
-    "attribution": "haithamnaddaf"
+    "attribution": "haithamnaddaf",
+    "note": "المصدر الأساسي V5.0.0؛ تعديلات مرشح التوزيع في Marketplace."
   },
-  "testedReference": "React V5",
+  "testedReference": "React 5.0.1-rc.1 (مرشح مراجعة)",
   "limitations": [
     "لا تدّعي الحزمة مطابقة كاملة لـWCAG أو ADA.",
-    "التكييف مع Vue أو Angular أو JavaScript أو تقنيات أخرى غير مختبر ضمن هذه الحزمة.",
-    "اختبارات قارئ الشاشة الحقيقي واللمس والمتصفحات الأخرى تحتاج تحققًا مستقلًا."
-  ]
+    "التكييف مع تقنيات أخرى يحتاج اختبارًا مستقلًا.",
+    "اجتاز مسار التركيز مع VoiceOver؛ الإعلانات الصوتية وNVDA واللمس المادي لم تُتحقق."
+  ],
+  "previous": {
+    "version": "5.0.0",
+    "archive": "accessibility-toolbar-v5.zip",
+    "sha256": "c36cac4575f64af88ebe63969f697ce81420c0989b1759b72478375df5443635",
+    "fileCount": 12
+  }
 }

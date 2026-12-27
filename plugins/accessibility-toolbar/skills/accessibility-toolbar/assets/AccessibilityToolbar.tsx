@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ALargeSmall,
@@ -609,24 +609,23 @@ export function AccessibilityToolbar() {
     return () => cancelAnimationFrame(frame);
   }, [open, reader, settings.textToSpeech]);
 
-  // Keep Tab / Shift+Tab inside the dialog while it is open.
+  // Explicitly advance at every Tab: Safari's default keyboard-navigation
+  // preference may skip buttons even inside a modal. Never intercept other keys.
   const onPanelKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key !== "Tab" || !panelRef.current) return;
+    if (e.key !== "Tab" || !panelRef.current || e.defaultPrevented) return;
     const items = Array.from(
       panelRef.current.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), select, input, a[href], [tabindex]:not([tabindex="-1"])',
+        'button, select, input, textarea, a[href], [tabindex]',
       ),
-    ).filter((el) => el.offsetParent !== null);
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
+    ).filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") &&
+      !el.closest("[hidden], [inert], [aria-hidden=true]") &&
+      el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible");
+    e.preventDefault();
+    if (!items.length) { closeRef.current?.focus(); return; }
+    const current = items.indexOf(document.activeElement as HTMLElement);
+    const next = current === -1 ? (e.shiftKey ? items.length - 1 : 0)
+      : (current + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+    items[next].focus();
   };
 
   const clampAndStore = useCallback((x: number, y: number) => {
@@ -760,7 +759,7 @@ export function AccessibilityToolbar() {
         </button>
       ) : (
         <div
-          className="fixed top-24 right-4 z-[60] print:hidden"
+          className="a11y-launcher-anchor fixed z-[60] print:hidden"
           style={launcherStyle}
           dir="rtl"
         >

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "سوق إضافات Claude Code لفريق ksaa-nlp: مهارات وأوامر وعملاء وخوادم MCP مشتركة لمشاريع حوسبة اللغة العربية، يثبّتها أعضاء الفريق بأمر واحد فتتوحّد أدوات العمل وطرائقه بين المستودعات.",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "plugins": [
     {
@@ -36,8 +36,8 @@
     {
       "name": "accessibility-toolbar",
       "source": "./plugins/accessibility-toolbar",
-      "description": "شريط تفضيلات إتاحة عربي للمواقع مع مهارة وتوثيق ومرجع React V5 وZIP أصلي؛ يوجّه التكييف للمشاريع الأخرى دون ادعاء مطابقة WCAG كاملة.",
-      "version": "0.1.0",
+      "description": "شريط تفضيلات إتاحة عربي للمواقع مع مهارة وتوثيق ومرجع React 5.0.1-rc.1 وZIP للمرشح؛ يوجّه التكييف للمشاريع الأخرى دون ادعاء مطابقة WCAG كاملة.",
+      "version": "0.2.0",
       "category": "accessibility",
       "keywords": ["accessibility", "arabic", "rtl", "react", "visual-impairment"]
     },

@@ -2,7 +2,7 @@
 
 ## استخدمها مع الذكاء الاصطناعي
 
-هذه الحزمة تتضمن SKILL.md ومراجع وأصولًا محلية لتوجيه أداة الذكاء الاصطناعي. افحص تقنية المشروع أولًا؛ لا تفرض React أو Tailwind عليه. المرجع الوحيد الجاهز المختبر هو React V5، ولا توجد هنا نسخ أخرى مختبرة.
+هذه الحزمة تتضمن SKILL.md ومراجع وأصولًا محلية لتوجيه أداة الذكاء الاصطناعي. افحص تقنية المشروع أولًا؛ لا تفرض React أو Tailwind عليه. المرجع الوحيد الجاهز المختبر هو React 5.0.1-rc.1، ولا توجد هنا نسخ أخرى مختبرة.
 
 1. استخرج هذا المجلد واحتفظ بمجلدي assets وreferences.
 2. أرفقه بأداة تقرأ ملفات المشروع، أو أضفه لمساحة عملها وفق الآلية التي تدعمها. لا يوجد استيراد تلقائي مضمون لكل أداة.
@@ -13,7 +13,8 @@
 - [SKILL.md](SKILL.md): فحص المشروع ومتطلبات السلوك ومسارات التنفيذ.
 - [خطة التكييف والقبول](references/framework-adaptation.md).
 - [دليل المرجع React](references/react-reference.md).
-- assets: مرجع React V5 وCSS والاختبارات المرفقة؛ مكتبات الأطر وnode_modules غير مرفقة.
-- [تقرير المرجع HTML](references/validation-v5.html) و[JSON](references/validation-v5.json).
+- assets: مرجع React 5.0.1-rc.1 وCSS والاختبارات المرفقة؛ مكتبات الأطر وnode_modules غير مرفقة.
+- [نتائج المرشح الحالي](references/validation-rc1.md).
+- [تقرير V5.0.0 التاريخي HTML](references/validation-v5.html) و[JSON](references/validation-v5.json).
 
-[المستودع العام والتوثيق العربي](https://github.com/haithamnaddaf/arabic-accessibility-toolbar). ADHD دليل قراءة وتقليل حركة وليس علاجًا. نتائج المرجع 35 نجاحًا و4 غير مكتملة؛ لا تنتقل هذه النتائج إلى تكييف جديد ولا تمنح شهادة WCAG. الترخيص [MIT](LICENSE).
+[المستودع العام والتوثيق العربي](https://github.com/haithamnaddaf/arabic-accessibility-toolbar). ADHD دليل قراءة وتقليل حركة وليس علاجًا. نتائج V5.0.0 التاريخية 35 نجاحًا و4 غير مكتملة؛ لا تنتقل هذه النتائج إلى تكييف جديد ولا تمنح شهادة WCAG. الترخيص [MIT](LICENSE).

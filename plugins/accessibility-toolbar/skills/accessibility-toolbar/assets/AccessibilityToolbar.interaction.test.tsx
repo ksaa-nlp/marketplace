@@ -29,6 +29,28 @@ describe("dialog and speech lifecycle",()=>{
     await act(async()=>document.getElementById("behind")!.focus());expect(document.activeElement).toBe(button("إغلاق أدوات سهولة الوصول"));
     await click("إغلاق أدوات سهولة الوصول");expect(page.inert).toBe(wasInert);expect(page.getAttribute("aria-hidden")).toBe("false");expect(other.inert).toBe(true);expect(other.getAttribute("aria-hidden")).toBe("true");
   });
+  it("moves focus explicitly on every Tab and wraps both ways",async()=>{
+    // jsdom has no layout; emulate visible controls while preserving disabled state.
+    const rects=vi.spyOn(HTMLElement.prototype,"getClientRects").mockReturnValue({length:1} as DOMRectList);
+    try {
+      await click("أدوات سهولة الوصول");
+      const dialog=document.querySelector('[role="dialog"]')!;
+      const close=button("إغلاق أدوات سهولة الوصول");
+      expect(document.activeElement).toBe(close);
+      const order=Array.from(dialog.querySelectorAll<HTMLElement>("button, select, input, textarea, a[href], [tabindex]"))
+        .filter(el=>el.tabIndex>=0&&!el.matches(":disabled")&&!el.closest("[hidden], [inert], [aria-hidden=true]"));
+      const press=(shiftKey=false)=>act(async()=>{document.activeElement!.dispatchEvent(new KeyboardEvent("keydown",{key:"Tab",shiftKey,bubbles:true,cancelable:true}));});
+      const start=order.indexOf(close);
+      expect(start).toBeGreaterThanOrEqual(0);
+      await press();expect(document.activeElement).toBe(order[(start+1)%order.length]);
+      await press();expect(document.activeElement).toBe(order[(start+2)%order.length]);
+      await press(true);expect(document.activeElement).toBe(order[(start+1)%order.length]);
+      await act(async()=>order[0].focus());await press(true);expect(document.activeElement).toBe(order[order.length-1]);
+      await press();expect(document.activeElement).toBe(order[0]);
+      await act(async()=>document.activeElement!.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true})));
+      expect(document.activeElement).toBe(button("أدوات سهولة الوصول"));
+    } finally { rects.mockRestore(); }
+  });
   it("does not restart the same selection on Tab and keeps Stop usable",async()=>{
     await click("أدوات سهولة الوصول");await click("قراءة صوتية للنص المحدد");await click("إغلاق أدوات سهولة الوصول");
     const text=document.getElementById("selection")!.firstChild!;const range=document.createRange();range.selectNodeContents(text);const sel=window.getSelection()!;sel.removeAllRanges();sel.addRange(range);

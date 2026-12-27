@@ -151,3 +151,21 @@ html.a11y-dark [style*="background-image"] {
 .a11y-stepper-controls { display: grid; grid-template-columns: minmax(44px, 2.75rem) minmax(0, 1fr) minmax(44px, 2.75rem); width: 100%; align-items: center; gap: 6px; }
 .a11y-stepper-controls > button { width: 100%; height: auto; min-height: max(44px, 2.75rem); }
 @media print { [data-a11y-layer] { display: none !important; } .a11y-filter-active body > * { filter: none !important; } }
+
+/* The document canvas is outside the filtered body children. In dark mode,
+   cover a light canvas so transparent content roots don't reveal it.
+   Hosts with a different canvas must supply and verify --a11y-dark-canvas. */
+html.a11y-dark, html.a11y-dark body {
+  background-color: var(--a11y-dark-canvas, #141414) !important;
+}
+/* Integrators may move the initial anchor to avoid covering navigation.
+   Inline coordinates from a user's drag still take precedence. */
+.a11y-launcher-anchor {
+  top: var(--a11y-launcher-top, 6rem);
+  right: var(--a11y-launcher-right, 1rem);
+  bottom: var(--a11y-launcher-bottom, auto);
+  left: var(--a11y-launcher-left, auto);
+}
+@media print {
+  html.a11y-dark, html.a11y-dark body { background-color: white !important; }
+}
